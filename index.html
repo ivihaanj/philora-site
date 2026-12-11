@@ -91,12 +91,13 @@ section .sub{color:var(--ink2);font-size:1.08rem;margin:0 0 30px;max-width:40em}
 .who b{font-size:.92rem;line-height:1.2;display:block}
 .who .free{position:absolute;top:8px;right:8px;font-size:.68rem;font-weight:900;background:var(--leaf);color:#fff;border-radius:999px;padding:2px 7px}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
-.school{font:inherit;color:inherit;text-align:left;cursor:pointer;padding:16px;display:flex;flex-direction:column;gap:8px;transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.school{background:linear-gradient(160deg,#9068DE,#B98AD8 60%,#F7B381);color:#fff;font:inherit;text-align:left;cursor:pointer;padding:16px;display:flex;flex-direction:column;gap:8px;transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
 .school:nth-child(odd){--t:-3deg}.school:nth-child(even){--t:3deg}
 .school:hover,.school:focus-visible{transform:rotate(var(--t)) translateY(-4px);box-shadow:7px 7px 0 var(--shadow)}
-.school.on{transform:rotate(calc(var(--t) * -1.6)) scale(1.03);background:linear-gradient(160deg,#9068DE,#B98AD8 60%,#F7B381);color:#fff;box-shadow:7px 7px 0 var(--shadow)}
+.school.on,.who.on,.stat.on,.plan.on,.care.on{transform:rotate(calc(var(--t,2deg) * -1.6)) scale(1.04)!important;box-shadow:8px 8px 0 var(--shadow)}
+.who,.stat,.plan{cursor:pointer;transition:transform .28s cubic-bezier(.3,1.6,.5,1),box-shadow .28s}.who:nth-child(odd),.stat:nth-child(odd),.plan:nth-child(odd){--t:-2.5deg}.who:nth-child(even),.stat:nth-child(even),.plan:nth-child(even){--t:2.5deg}
 .school img{width:64px;height:64px;border-radius:50%;background:var(--paper);border:2px solid var(--line)}
-.school b{font-size:1.08rem}.school span{font-size:.92rem;color:var(--ink2)}.school.on span{color:#fff}
+.school b{font-size:1.08rem}.school span{font-size:.92rem;color:#fff;opacity:.95}.school img{background:#FFF6E0}
 .school .free{align-self:flex-start;font-size:.68rem;font-weight:900;background:var(--leaf);color:#fff;border-radius:999px;padding:2px 8px}
 .cares{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
 .care{font:inherit;color:inherit;text-align:left;cursor:pointer;padding:26px 24px;display:flex;flex-direction:column;gap:10px;transition:transform .28s cubic-bezier(.3,1.6,.5,1),box-shadow .28s,background .28s}
@@ -287,7 +288,7 @@ var B='.';
 var tabs=document.querySelectorAll('[role=tab]'),panels=document.querySelectorAll('[role=tabpanel]');
 tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){x.setAttribute('aria-selected',x===t)});panels.forEach(function(p){p.hidden=p.dataset.era!==t.dataset.era})})});
 // schools tilt on tap
-document.querySelectorAll('.school,.care').forEach(function(c){c.addEventListener('click',function(){var on=!c.classList.contains('on');c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)})});
+document.querySelectorAll('.school,.care,.who,.stat,.plan').forEach(function(c){c.addEventListener('click',function(){var on=!c.classList.contains('on');c.classList.toggle('on',on);c.setAttribute('aria-pressed',on)})});
 // said who: the same five every time
 var R=[{"q":"Demand not that events should happen as you wish; but wish them to happen as they do happen, and you will go on well.","src":"Epictetus, Enchiridion 8 (T. W. Higginson, The Works of Epictetus, 1866)","answer":"epictetus","opts":[{"id":"epictetus","name":"Epictetus","bust":"epictetus"},{"id":"seneca","name":"Seneca","bust":"seneca"},{"id":"confucius","name":"Confucius","bust":"confucius"}]},{"q":"A transmitter and not a maker, believing in and loving the ancients","src":"Confucius, Analects 7.1 (trans. James Legge)","answer":"confucius","opts":[{"id":"confucius","name":"Confucius","bust":"confucius"},{"id":"laozi","name":"Laozi","bust":"laozi"},{"id":"plato","name":"Plato","bust":"plato"}]},{"q":"Begin the morning by saying to thyself, I shall meet with the busybody, the ungrateful, arrogant, deceitful, envious, unsocial.","src":"Marcus Aurelius, Meditations 2.1 (tr. George Long)","answer":"marcus-aurelius","opts":[{"id":"marcus-aurelius","name":"Marcus Aurelius","bust":"aurelius"},{"id":"epictetus","name":"Epictetus","bust":"epictetus"},{"id":"kant","name":"Immanuel Kant","bust":"kant"}]},{"q":"The Tao that can be trodden is not the enduring and unchanging Tao. The name that can be named is not the enduring and unchanging name.","src":"Daodejing, chapter 1 (trans. James Legge)","answer":"laozi","opts":[{"id":"laozi","name":"Laozi","bust":"laozi"},{"id":"buddha","name":"The Buddha","bust":"buddha"},{"id":"zhuangzi","name":"Zhuangzi","bust":"zhuangzi"}]},{"q":"While we are postponing, life speeds by. Nothing, Lucilius, is ours, except time.","src":"Seneca, Letters to Lucilius 1 (trans. Gummere)","answer":"seneca","opts":[{"id":"seneca","name":"Seneca","bust":"seneca"},{"id":"socrates","name":"Socrates","bust":"socrates"},{"id":"marcus-aurelius","name":"Marcus Aurelius","bust":"aurelius"}]}],r=0,score=0,res=[];
 var qt=document.getElementById('qt'),qo=document.getElementById('qo'),qs=document.getElementById('qs'),qv=document.getElementById('qv'),qsc=document.getElementById('qsc'),nx=document.getElementById('qnext'),dots=document.querySelectorAll('#qd i');
@@ -305,10 +306,10 @@ nx.addEventListener('click',function(){r++;if(r>=R.length){r=0;score=0;res=[];qs
 show();
 // scroll animations: things rise into view; the hero columns drift slower than the page
 var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var R=[];function mark(sel,cls,step){document.querySelectorAll(sel).forEach(function(e,i){e.classList.add('rv');if(cls)e.classList.add(cls);e.style.setProperty('--d',((i%(step||99))*0.07)+'s');R.push(e)})}
+var RV=[];function mark(sel,cls,step){document.querySelectorAll(sel).forEach(function(e,i){e.classList.add('rv');if(cls)e.classList.add(cls);e.style.setProperty('--d',((i%(step||99))*0.07)+'s');RV.push(e)})}
 mark('.layer h2');mark('.layer .sub');mark('.stat','pop',4);mark('.tabs');mark('.grid:not([hidden]) .who','pop',7);mark('.school','pop',4);mark('.lesson');mark('.care','pop',3);mark('.quiz');mark('.shots img','',8);mark('.plan','',2);mark('.faq details','',6);mark('.follow');mark('.end','pop');
-if(still||!('IntersectionObserver' in window))R.forEach(function(e){e.classList.add('in')});
-else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});R.forEach(function(e){io.observe(e)})}
+if(still||!('IntersectionObserver' in window))RV.forEach(function(e){e.classList.add('in')});
+else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var t=x.target;t.classList.add('in');io.unobserve(t);setTimeout(function(){t.classList.remove('rv','pop','in');t.style.removeProperty('--d')},1400)}})},{rootMargin:'0px 0px -8% 0px',threshold:.12});RV.forEach(function(e){io.observe(e)})}
 var sides=document.querySelectorAll('.hero .side'),dev=document.querySelector('.device');
 if(!still)addEventListener('scroll',function(){var y=scrollY;if(y>1400)return;sides.forEach(function(s,i){s.style.transform='translateY('+(y*.35)+'px) scale('+(1+y*.0003)+')'});if(dev)dev.style.translate='0 '+(y*-.12)+'px'},{passive:true});
 // demo lesson
