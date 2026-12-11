@@ -1,44 +1,83 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Delete your Philora account</title><meta name="description" content="Philora: clear philosophy lessons and playful practice.">
-<link rel="icon" type="image/png" sizes="64x64" href="https://ivihaanj.github.io/philora-site/favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="https://ivihaanj.github.io/philora-site/favicon-32.png"><link rel="apple-touch-icon" href="https://ivihaanj.github.io/philora-site/apple-touch-icon.png">
+<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8"><meta name="color-scheme" content="light"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delete your Philora account and data · Philora</title><meta name="description" content="Delete your account and data at any time, with or without the app.">
+<meta property="og:title" content="Delete your Philora account and data · Philora"><meta property="og:description" content="Delete your account and data at any time, with or without the app."><meta property="og:image" content="https://ivihaanj.github.io/philora-site/assets/shots/shot-1.webp">
+<meta name="theme-color" content="#FFFBF0">
+<link rel="icon" type="image/png" sizes="64x64" href="../favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <style>
-:root{--bg:#FFFDF7;--ink:#111;--ink2:#4F4B44;--gold:#FFC23D;--paper:#FFF6E0;--line:#111}
-@media (prefers-color-scheme:dark){:root{--bg:#141311;--ink:#FFF6E0;--ink2:#C9C2B4;--paper:#26231C;--line:#FFF6E0}}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-header{border-bottom:2px solid var(--line);background:var(--gold);color:#111}
-header .in{max-width:760px;margin:0 auto;padding:14px 20px;display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-header a{color:#111;text-decoration:none;font-weight:700}
-header .brand{font-size:1.35rem;font-weight:900;letter-spacing:-.02em;margin-right:auto}
-main{max-width:760px;margin:0 auto;padding:28px 20px 60px}
-h1{font-size:2.1rem;line-height:1.1;letter-spacing:-.03em;margin:.2em 0 .6em}
-h2{font-size:1.3rem;margin:1.8em 0 .5em;padding-top:.4em;border-top:2px solid var(--line)}
-h3{font-size:1.1rem;margin:1.4em 0 .4em}
-a{color:inherit}
-table{border-collapse:collapse;width:100%;margin:12px 0;font-size:.92rem;display:block;overflow-x:auto}
-th,td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
-th{background:var(--paper)}
-.card{background:var(--paper);border:2px solid var(--line);border-radius:18px;padding:18px 20px;margin:18px 0;box-shadow:4px 4px 0 var(--line)}
-footer{max-width:760px;margin:0 auto;padding:20px;color:var(--ink2);font-size:.9rem;border-top:2px solid var(--line)}
+:root{--bg:#FFFBF0;--ink:#141311;--ink2:#5A554C;--card:#FFFFFF;--paper:#FFF3D6;--line:#141311;--gold:#FFC23D;--violet:#5B3FE4;--coral:#FF6B4A;--leaf:#2FA36B;--shadow:#141311}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 ui-rounded,"SF Pro Rounded",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:inherit}img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.top{position:sticky;top:0;z-index:60;background:rgba(255,251,240,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:2.5px solid #141311;color:#141311}
+.top .wrap{display:flex;align-items:center;gap:6px;min-height:62px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.35rem;letter-spacing:-.02em;text-decoration:none;margin-right:auto}
+.brand .logo{width:40px;height:40px;border-radius:12px;border:2px solid #141311;flex:none}
+.top nav{display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{font-weight:800;font-size:.92rem;text-decoration:none;padding:7px 11px;border-radius:999px}
+.top nav a:hover,.top nav a[aria-current]{background:var(--violet);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;font-weight:900;text-decoration:none;border:2.5px solid #141311;border-radius:16px;padding:12px 20px;box-shadow:4px 4px 0 #141311;transition:transform .12s,box-shadow .12s;cursor:pointer;font-size:1rem;font-family:inherit}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #141311}.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 #141311}
+.btn.dark{background:#141311;color:#fff;box-shadow:4px 4px 0 var(--gold)}.btn.dark small{display:block;font-weight:600;font-size:.72rem;opacity:.8;line-height:1}
+.btn.light{background:var(--card);color:var(--ink)}
+.btn.soon{background:var(--paper);color:var(--ink2);box-shadow:none;cursor:default}
+.card{background:var(--card);border:2.5px solid var(--line);border-radius:22px;box-shadow:5px 5px 0 var(--shadow)}
+.chip{display:inline-block;font-weight:800;font-size:.8rem;border:2px solid var(--line);border-radius:999px;padding:3px 11px;background:var(--paper)}
+h1,h2,h3{letter-spacing:-.025em;line-height:1.1}
+footer.site{position:relative;z-index:50;background:#141311;color:#C9C2B4;border-top:2.5px solid var(--line);margin-top:0;padding:34px 0 50px;color:var(--ink2);font-size:.92rem}
+footer.site .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+footer.site nav{display:flex;gap:16px;flex-wrap:wrap;margin-left:auto}
+footer.site a{font-weight:700}
+.top nav a.ig{display:grid;place-items:center;padding:7px 9px}.igf{display:inline-flex;align-items:center;gap:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:6px}
+@media (max-width:560px){.top .wrap{min-height:56px;flex-wrap:nowrap}.brand{font-size:1.15rem}.brand>span{display:none}.top nav{flex-wrap:nowrap;overflow-x:auto;gap:0}.top nav a{font-size:.8rem;padding:6px 8px;white-space:nowrap}.top nav a:first-child,.top nav a[href$="delete-account/"]{display:none}.care h3{font-size:1.08rem}.care p{font-size:.88rem}}
+
+.legalhead{background:var(--gold);color:#141311;border-bottom:2.5px solid #141311}
+.legalhead .wrap{padding-top:40px;padding-bottom:44px}
+.legalhead h1{font-size:clamp(2rem,5vw,3rem);margin:.1em 0 .25em;font-weight:950}
+.legalhead p{margin:0;font-weight:700;opacity:.85}
+.layout{display:grid;grid-template-columns:240px 1fr;gap:36px;padding-top:36px;align-items:start}
+.toc{position:sticky;top:86px;font-size:.9rem;max-height:calc(100vh - 110px);overflow:auto}
+.toc b{display:block;margin-bottom:8px}.toc ol{margin:6px 0 0;padding:0;list-style:none}.toc li{margin:6px 0}
+.toc a{text-decoration:none;color:var(--ink2);font-weight:700}.toc a.on{color:var(--violet)}
+.doc{padding:28px clamp(18px,4vw,40px);min-width:0}
+.doc>h1:first-child{display:none}
+.doc h2{font-size:1.35rem;margin:1.8em 0 .5em;padding-top:.8em;border-top:2px dashed var(--line);scroll-margin-top:90px}
+.doc h2:first-of-type{border-top:0;margin-top:.6em;padding-top:0}
+.doc h3{font-size:1.1rem;margin:1.3em 0 .4em}
+.doc table{border-collapse:collapse;width:100%;margin:14px 0;font-size:.9rem;display:block;overflow-x:auto}
+.doc th,.doc td{border:1.5px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.doc th{background:var(--paper)}
+.doc li{margin:4px 0}
+.bar{position:fixed;top:0;left:0;height:4px;background:var(--violet);width:0;z-index:30}
+.totop{position:fixed;right:18px;bottom:18px;opacity:0;pointer-events:none;transition:opacity .2s}.totop.on{opacity:1;pointer-events:auto}
+@media (max-width:860px){.layout{grid-template-columns:1fr}.toc{position:static;max-height:none}.toc details{border:2.5px solid var(--line);border-radius:16px;padding:10px 14px;background:var(--card)}}
 </style></head><body>
-<header><div class="in"><a class="brand" href="https://ivihaanj.github.io/philora-site/">Philora</a><a href="https://ivihaanj.github.io/philora-site/privacy/">Privacy</a><a href="https://ivihaanj.github.io/philora-site/terms/">Terms</a><a href="https://ivihaanj.github.io/philora-site/delete-account/">Delete account</a></div></header>
-<main><h1>Delete your Philora account and data</h1>
+<a class="sr" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="brand" href="../"><img class="logo" src="../assets/logo.webp" alt="Philora" width="40" height="40"><span>Philora</span></a><nav aria-label="Site"><a href="../">Home</a><a href="../about/">About</a><a href="../privacy/">Privacy</a><a href="../terms/">Terms</a><a href="../delete-account/" aria-current="page">Delete account</a><a class="ig" href="https://www.instagram.com/philora.hq/" target="_blank" rel="noopener" aria-label="Philora on Instagram"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a></nav></div></header>
+<main id="main"><div class="bar" aria-hidden="true"></div>
+<div class="legalhead"><div class="wrap"><span class="chip" style="background:#fff;color:#141311">Philora</span><h1>Delete your Philora account and data</h1><p>Delete your account and data at any time, with or without the app. · Last updated 2 November 2026</p></div></div>
+<div class="wrap layout">
+  <nav class="toc" aria-label="On this page"><details open><summary><b style="display:inline">On this page</b></summary><ol><li><a href="#s1">Option 1: In the app (fastest)</a></li><li><a href="#s2">Option 2: Without the app</a></li><li><a href="#s3">What we delete</a></li><li><a href="#s4">What we keep, and for how long</a></li><li><a href="#s5">Delete some data without deleting your account</a></li><li><a href="#s6">Questions</a></li></ol></details></nav>
+  <article class="card doc"><h1>Delete your Philora account and data</h1>
 <p><strong>Last updated:</strong> 2 November 2026</p>
 <p><strong>App:</strong> Philora</p>
 <p><strong>Developer:</strong> Vihaan Joshi · <strong>Publisher:</strong> Kalpana Raina</p>
 <p>You can delete your Philora account and the data linked to it at any time. You do not need the app installed to ask.</p>
-<h2>Option 1: In the app (fastest)</h2>
+<h2 id="s1">Option 1: In the app (fastest)</h2>
 <ol>
 <li>Open Philora. Sign in if you need to access an email/Google account; an anonymous backup account on this device does not need email sign-in.</li>
 <li>Go to <strong>You → Settings</strong> (the gear icon).</li>
 <li>Tap <strong>Delete account and data</strong>.</li>
 <li>Confirm. Your account and its data are deleted straight away.</li>
 </ol>
-<h2>Option 2: Without the app</h2>
+<h2 id="s2">Option 2: Without the app</h2>
 <p>Send an email to <strong>philora.app.team@gmail.com</strong> with the subject <strong>"Delete my Philora account"</strong>, from the email address you signed up with (or the Gmail address you used with "Continue with Google").
 We delete your account within <strong>7 days</strong> and reply to confirm. We may ask you to confirm from that email address so that nobody else can delete your account.</p>
 <p>If you learn locally without backup or sending a report, progress stays on the phone and is removed when you uninstall. Backup can create an anonymous account even without email sign-in. A report you deliberately submit is stored even without an account; email us its contact address or enough details to identify it if you want it deleted.</p>
-<h2>What we delete</h2>
+<h2 id="s3">What we delete</h2>
 <ul>
 <li>Your account (account ID, email address, password hash, Google sign-in link)</li>
 <li>Your display name</li>
@@ -46,7 +85,7 @@ We delete your account within <strong>7 days</strong> and reply to confirm. We m
 <li>Your device records</li>
 <li>Bug reports linked to your account, and their early-access contact details</li>
 </ul>
-<h2>What we keep, and for how long</h2>
+<h2 id="s4">What we keep, and for how long</h2>
 <ul>
 <li><strong>Security and sign-in logs</strong> (IP address, time, sign-in events): up to <strong>1 year</strong>, then deleted.</li>
 <li><strong>Backups:</strong> deleted data disappears from our hosting provider's backups within <strong>30 days</strong>.</li>
@@ -54,9 +93,17 @@ We delete your account within <strong>7 days</strong> and reply to confirm. We m
 <li><strong>Emails you sent us</strong> (including this request): up to <strong>2 years</strong>.</li>
 <li>Nothing is kept for advertising. We do not sell data.</li>
 </ul>
-<h2>Delete some data without deleting your account</h2>
+<h2 id="s5">Delete some data without deleting your account</h2>
 <p>Email philora.app.team@gmail.com and tell us what to delete. The current learning flow keeps your "pick a side" answers on your phone. If an older version backed up answers with consent, account deletion also removes those linked records.</p>
-<h2>Questions</h2>
-<p>Philora · developed by Vihaan Joshi · published by Kalpana Raina · philora.app.team@gmail.com · Grievance Officer: Kalpana Raina</p></main>
-<footer>Philora · developed by Vihaan Joshi · published by Kalpana Raina · <a href="mailto:philora.app.team@gmail.com">philora.app.team@gmail.com</a></footer>
+<h2 id="s6">Questions</h2>
+<p>Philora · developed by Vihaan Joshi · published by Kalpana Raina · philora.app.team@gmail.com · Grievance Officer: Kalpana Raina</p>
+</article>
+</div>
+<button class="btn light totop" aria-label="Back to top">↑</button></main>
+<footer class="site"><div class="wrap"><span>Philora · developed by Vihaan Joshi · published by Kalpana Raina · <a href="mailto:philora.app.team@gmail.com">philora.app.team@gmail.com</a></span><nav aria-label="Legal"><a href="https://www.instagram.com/philora.hq/" target="_blank" rel="noopener" class="igf"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg> @philora.hq</a><a href="../privacy/">Privacy policy</a><a href="../terms/">Terms of service</a><a href="../delete-account/">Delete your data</a></nav></div></footer>
+<script>
+(function(){var bar=document.querySelector('.bar'),top=document.querySelector('.totop'),links=document.querySelectorAll('.toc a'),hs=document.querySelectorAll('.doc h2');
+function on(){var h=document.documentElement,max=h.scrollHeight-h.clientHeight;bar.style.width=(max>0?h.scrollTop/max*100:0)+'%';top.classList.toggle('on',h.scrollTop>600);
+var cur=null;hs.forEach(function(x){if(x.getBoundingClientRect().top<120)cur=x.id});links.forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)})}
+addEventListener('scroll',on,{passive:true});on();top.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})})})();</script>
 </body></html>
